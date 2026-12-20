@@ -34,6 +34,29 @@ nextflow_pipeline {
         }
     }
 
+    test("test-dataset_star_aligner_null_genome_references") {
+        tag "null_genome_references"
+
+        when {
+            params {
+                aligner = 'star'
+                genome  = 'custom'
+                genomes = [custom: [
+                    fasta: 'https://github.com/nf-core/test-datasets/raw/scrnaseq/reference/GRCm38.p6.genome.chr19.fa',
+                    gtf: 'https://github.com/nf-core/test-datasets/raw/scrnaseq/reference/gencode.vM19.annotation.chr19.gtf'
+                ]]
+                fasta   = null
+                gtf     = null
+                outdir  = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert path("$params.outdir/star/Sample_X/Sample_X.Log.out").exists()
+        }
+    }
+
     test("test-dataset_star_aligner_genefull") {
 
         when {

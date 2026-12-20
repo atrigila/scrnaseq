@@ -32,6 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixes
 
+- Resolve reference parameters from the selected genome when explicitly set to null, including parameters supplied by Seqera Platform ([#547](https://github.com/nf-core/scrnaseq/issues/547)).
+
 - Fix samplesheet metadata being empty (`nan`) in the combined h5ad files, because sample names did not match the samplesheet ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
 - Fix `--star_ignore_sjdbgtf`, which failed parameter validation as a boolean and crashed `STAR_STARSOLO` with a null path; it now runs STARsolo without `--sjdbGTFfile` ([#632](https://github.com/nf-core/scrnaseq/pull/632)).
 - Fix `--aligner star --star_feature GeneFull` by updating the `star/starsolo` module (its version is now reported as `starsolo`) and passing the GeneFull matrices downstream ([#628](https://github.com/nf-core/scrnaseq/pull/628)).

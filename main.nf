@@ -124,20 +124,22 @@ workflow {
 
     //
     // WORKFLOW: Run main workflow
+    // Explicit nulls from params files take precedence over top-level defaults.
+    // Resolve these references again so the selected genome supplies missing values.
     //
     NFCORE_SCRNASEQ (
         PIPELINE_INITIALISATION.out.samplesheet,
-        params.fasta,
-        params.gtf,
-        params.gff,
-        params.star_index,
-        params.simpleaf_index,
-        params.kallisto_index,
-        params.cellranger_index,
-        params.txp2gene,
-        params.transcript_fasta,
-        params.motifs,
-        params.cellranger_vdj_index,
+        params.fasta                ?: getGenomeAttribute('fasta'),
+        params.gtf                  ?: getGenomeAttribute('gtf'),
+        params.gff                  ?: getGenomeAttribute('gff'),
+        params.star_index           ?: getGenomeAttribute('star'),
+        params.simpleaf_index       ?: getGenomeAttribute('simpleaf'),
+        params.kallisto_index       ?: getGenomeAttribute('kallisto'),
+        params.cellranger_index     ?: getGenomeAttribute('cellranger'),
+        params.txp2gene             ?: getGenomeAttribute('txp2gene'),
+        params.transcript_fasta     ?: getGenomeAttribute('transcript_fasta'),
+        params.motifs               ?: getGenomeAttribute('motifs'),
+        params.cellranger_vdj_index ?: getGenomeAttribute('cellranger_vdj'),
         params.multiqc_config,
         params.multiqc_logo,
         params.multiqc_methods_description,
